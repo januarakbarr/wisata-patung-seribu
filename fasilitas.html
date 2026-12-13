@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fasilitas Kawasan | Patung Seribu</title>
+  <!-- Font & file CSS -->
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,700&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/fasilitas.css">
+  <!-- Pasang kelas js sedini mungkin agar animasi muncul tidak berkedip -->
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<!-- Header: foto latar, navbar, judul -->
+<header class="hero">
+  <div class="navbar">
+    <div class="wadah isi-nav">
+      <a href="index.html" class="logo">
+        <img src="assets/icons/logo-teratai.svg" alt="" aria-hidden="true">
+        <span><strong>Patung Seribu</strong><small>TANJUNGPINANG · KEPRI</small></span>
+      </a>
+      <!-- Tombol menu (muncul di layar kecil) -->
+      <button class="tombol-menu" aria-expanded="false" aria-controls="menu">
+        <svg class="ikon-buka" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <svg class="ikon-tutup" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        <span class="sr">Menu</span>
+      </button>
+      <nav id="menu">
+        <a href="index.html">Home</a>
+        <a href="#">Profil &amp; Sejarah</a>
+        <a href="daya-tarik.html">Daya Tarik</a>
+        <a href="galeri.html">Galeri</a>
+        <a href="fasilitas.html" class="aktif" aria-current="page">Fasilitas</a>
+        <a href="panduan.html">Panduan</a>
+        <a href="index.html#tiket" class="tombol">Tiket &amp; Lokasi →</a>
+      </nav>
+    </div>
+  </div>
+  <!-- Judul halaman -->
+  <div class="wadah judul-hero">
+    <p class="jejak"><a href="index.html">Home</a> / Fasilitas</p>
+    <h1>Fasilitas Kawasan</h1>
+    <p>Fasilitas di dalam kompleks vihara dan di sekitar lokasi, agar kunjunganmu tetap nyaman dan tertib.</p>
+  </div>
+</header>
+
+<main>
+  <!-- Fasilitas di dalam kawasan -->
+  <section class="seksi wadah">
+    <div class="kepala muncul">
+      <div><p class="label">DI DALAM KAWASAN</p><h2>Fasilitas di kompleks vihara</h2></div>
+      <p>Beberapa ruang ibadah khusus dibatasi untuk umum. Ikuti arahan petugas di lokasi.</p>
+    </div>
+    <div class="grid grid-3">
+        <article class="kartu muncul"><div>
+          <div class="baris"><img src="assets/icons/icon-ibadah.svg" alt="" class="ikon"><span class="nomor">01</span></div>
+          <h3>Area Ibadah &amp; Vihara Utama</h3>
+          <p>Ruang sembahyang umat Buddha. Beberapa ruang ibadah khusus tidak dibuka untuk umum.</p>
+        </div></article>
+        <article class="kartu muncul"><div>
+          <div class="baris"><img src="assets/icons/icon-jalur.svg" alt="" class="ikon"><span class="nomor">02</span></div>
+          <h3>Jalur Pejalan Kaki &amp; Taman</h3>
+          <p>Jalan setapak berpagar relief dan area taman untuk berjalan santai.</p>
+        </div></article>
+        <article class="kartu muncul"><div>
+          <div class="baris"><img src="assets/icons/icon-toilet.svg" alt="" class="ikon"><span class="nomor">03</span></div>
+          <h3>Toilet Umum</h3>
+          <p>Tersedia dalam kondisi bersih dan terawat.</p>
+        </div></article>
+        <article class="kartu muncul"><div>
+          <div class="baris"><img src="assets/icons/icon-spot-foto.svg" alt="" class="ikon"><span class="nomor">04</span></div>
+          <h3>Spot Foto &amp; Arsitektur</h3>
+          <p>Deretan patung Lohan, patung dewa-dewi, gerbang, serta area puncak/pagoda.</p>
+        </div></article>
+        <article class="kartu muncul"><div>
+          <div class="baris"><img src="assets/icons/icon-p3k.svg" alt="" class="ikon"><span class="nomor">05</span></div>
+          <h3>Ruang Menyusui &amp; P3K</h3>
+          <p>Ruang menyusui dan kotak P3K untuk kebutuhan pengunjung.</p>
+        </div></article>
+        <article class="kartu muncul"><div>
+          <div class="baris"><img src="assets/icons/icon-musala.svg" alt="" class="ikon"><span class="nomor">06</span></div>
+          <h3>Musala</h3>
+          <p>Tersedia bagi pengunjung Muslim.</p>
+        </div></article>
+        <article class="kartu muncul"><div>
+          <div class="baris"><img src="assets/icons/icon-tempat-duduk.svg" alt="" class="ikon"><span class="nomor">07</span></div>
+          <h3>Tempat Duduk &amp; Berteduh</h3>
+          <p>Tersedia di sekitar area vihara untuk beristirahat sejenak.</p>
+        </div></article>
+        <aside class="kartu gelap bantuan lebar-2 muncul"><div>
+          <p class="label">PERLU BANTUAN?</p>
+          <h2>Tanyakan kepada petugas yang berjaga.</h2>
+          <p>Petugas siap membantu arah, area yang boleh dikunjungi, dan kebutuhan pengunjung selama berada di kawasan vihara.</p>
+          <div class="aksi"><a href="panduan.html" class="tombol kecil">Baca panduan pengunjung →</a></div>
+        </div></aside>
+    </div>
+  </section>
+
+  <!-- Fasilitas di sekitar lokasi -->
+  <section class="seksi krem pendukung">
+    <div class="wadah">
+      <div class="kepala muncul">
+        <div><p class="label">DI SEKITAR LOKASI</p><h2>Fasilitas pendukung</h2></div>
+      </div>
+      <div class="grid grid-3">
+        <article class="kartu kartu-samping lebar-2 muncul">
+          <img src="assets/images/area-parkir.png" alt="Area parkir di dekat gerbang masuk">
+          <div>
+            <h3>Area Parkir</h3>
+            <p>Berada dekat pintu masuk. Dari parkir, pengunjung berjalan kaki menuju kompleks vihara di atas bukit.</p>
+            <div class="catatan"><strong>±5 menit</strong><span>jalan kaki ke atas bukit</span></div>
+          </div>
+        </article>
+        <article class="kartu muncul"><div>
+          <h3>Warung Makan &amp; Minum</h3>
+          <p>Tersedia terbatas di sekitar area parkir. Pilihan kuliner yang lebih lengkap ada di pusat Kota Tanjungpinang.</p>
+          <div class="catatan"><span>Pilihan lebih lengkap di pusat kota</span></div>
+        </div></article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="kaki">
+  <div class="wadah isi-kaki">
+    <div>
+      <h2>Patung Seribu</h2>
+      <p>Web profil wisata Vihara Ksitigarbha<br>Bodhisattva, Tanjungpinang.</p>
+    </div>
+    <div>
+      <h3>JELAJAHI</h3>
+      <a href="#">Profile &amp; Sejarah</a>
+      <a href="daya-tarik.html">Daya Tarik</a>
+      <a href="galeri.html">Galeri</a>
+      <a href="fasilitas.html">Fasilitas</a>
+    </div>
+    <div>
+      <h3>KUNJUNGAN</h3>
+      <a href="panduan.html">Panduan &amp; Aturan</a>
+      <a href="#">Tiket &amp; Lokasi</a>
+    </div>
+    <div>
+      <p class="label">ALAMAT</p>
+      <p>Jl. Asia Afrika, Batu IX, Kec. Tanjungpinang Timur, Kota Tanjungpinang, Kepulauan Riau</p>
+    </div>
+  </div>
+  <p class="hak-cipta">© 2026 Explore Patung Seribu - Kelompok 7</p>
+</footer>
+<!-- JavaScript untuk menu -->
+<script src="js/script.js"></script>
+</body>
+</html>

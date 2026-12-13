@@ -1,0 +1,232 @@
+/* =========================================================
+   GLOBAL.CSS — dipakai semua halaman.
+   Aturan: gaya yang dipakai >= 2 halaman ada di sini;
+   CSS per halaman hanya berisi yang khusus halaman itu
+   dan tidak mengubah komponen di file ini.
+   ========================================================= */
+
+/* =========================================================
+   1. TOKEN — semua nilai yang dipakai berulang
+   ========================================================= */
+:root {
+  --emas: #d4a000;
+  --emas-terang: #e8b400;
+  --gelap: #1e1b16;
+  --krem: #fcf6e6;
+  --garis: #e7e1d4;
+  --serif: 'Newsreader', serif;
+  --sans: 'Plus Jakarta Sans', sans-serif;
+  --bayangan: 0 4px 18px rgba(26,24,20,.07);
+  --bayangan-angkat: 0 10px 28px rgba(26,24,20,.13);
+  --cepat: .25s ease;
+  --lambat: .6s ease;
+  --tinggi-nav: 77px;
+}
+
+/* =========================================================
+   2. DASAR — hanya selector elemen (spesifisitas terendah)
+   ========================================================= */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--tinggi-nav); }
+body { font-family: var(--sans); color: #000; background: #fff; }
+main { font-size: 14px; line-height: 1.75; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+ol, ul { list-style: none; }
+iframe { border: 0; }
+h1, h2 { font-family: var(--serif); line-height: 1.15; text-wrap: balance; }
+h1 { font-size: clamp(42px, 6vw, 60px); margin-bottom: 16px; }
+h2 { font-size: clamp(30px, 4vw, 40px); font-weight: 500; }
+h3 { font-size: 16px; }
+h2 + * { margin-top: 22px; }               /* jarak judul ke isi di bawahnya */
+
+/* =========================================================
+   3. KOMPONEN — dipakai ulang di semua halaman
+   ========================================================= */
+
+/* Label kecil emas di atas judul */
+.label { color: var(--emas); font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+* + .label { margin-top: 28px; }
+
+/* Tombol (+ varian) */
+.tombol { display: inline-block; padding: 13px 28px; font-size: 12px; font-weight: 700; color: #000;
+  background: var(--emas); border: 1px solid transparent; transition: background-color var(--cepat), color var(--cepat); }
+.tombol:hover { background: var(--emas-terang); }
+.garis { background: transparent; color: #fff; border-color: currentColor; }
+.garis:hover { background: var(--emas); color: #000; border-color: var(--emas); }
+.kecil { padding: 10px 18px; }
+.aksi { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; }
+.tautan { display: inline-block; margin-top: 28px; color: var(--emas); font-weight: 700; }
+
+/* Angka romawi / nomor urut */
+.nomor { font: italic 700 20px var(--serif); color: var(--emas); }
+.ikon { width: 44px; height: 44px; }
+
+/* Baris fleksibel: kiri-kanan, otomatis turun di layar kecil */
+.baris, .kepala { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px 32px; }
+.kepala { margin-bottom: 44px; }
+.kepala > p { max-width: 375px; }
+.tengah { flex-direction: column; justify-content: center; text-align: center; }
+
+/* Grid kartu: jumlah kolom diatur lewat --kolom */
+.grid { display: grid; grid-template-columns: repeat(var(--kolom, 4), 1fr); gap: 24px; }
+.grid-3 { --kolom: 3; --tinggi-foto: 240px; }
+.lebar-2 { grid-column: span 2; }   /* item grid selebar 2 kolom */
+
+/* Kartu */
+.kartu { background: #fff; box-shadow: var(--bayangan); transition: transform var(--cepat), box-shadow var(--cepat); }
+.kartu:hover { transform: translateY(-4px); box-shadow: var(--bayangan-angkat); }
+.kartu > img { width: 100%; height: var(--tinggi-foto, 200px); object-fit: cover; }
+.kartu > div { padding: 20px 24px 26px; }
+.kartu h3 { margin: 12px 0 8px; }
+.kartu p, .daftar p { font-size: 12px; line-height: 20px; opacity: .8; }
+
+/* Foto + teks berdampingan. Lebar kolom diatur lewat --kolom-fitur */
+.fitur { display: grid; grid-template-columns: var(--kolom-fitur, 570px 1fr); gap: clamp(28px, 6vw, 73px);
+  align-items: center; }
+.fitur + .fitur { padding-top: 0; }          /* dua bagian foto-teks berurutan berbagi jarak */
+.fitur > img { width: 100%; aspect-ratio: 57/46; object-fit: cover; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+.balik { --kolom-fitur: 1fr 570px; }
+.balik > img { order: 2; }
+.rata { --kolom-fitur: 1fr 1fr; }
+
+
+/* Kolase foto 3 kolom: foto pertama & terakhir setinggi 2 baris */
+.kolase { display: grid; grid-template-columns: 1.75fr 1.4fr 1fr; grid-auto-rows: 210px; gap: 16px; }
+.kolase > img { width: 100%; height: 100%; object-fit: cover; }
+.kolase > :first-child { grid-row: span 2; }
+.kolase > :last-child { grid-area: 1 / 3 / span 2; }
+
+/* Daftar bernomor bergaris */
+.daftar li { display: flex; gap: 28px; padding-block: 20px; border-bottom: 1px solid var(--garis); }
+.daftar h3 { margin-bottom: 4px; }
+
+/* Harga besar */
+.harga { display: flex; align-items: baseline; gap: 10px; max-width: 340px; padding-block: 14px; border-bottom: 1px solid var(--garis); }
+.harga strong { font: 700 34px var(--serif); color: var(--emas); }
+
+
+/* Peta */
+.peta { display: block; width: 100%; height: 320px; margin-bottom: 20px; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+
+/* Latar foto blur. Fotonya diisi di CSS halaman lewat --latar */
+.latar-blur { position: relative; isolation: isolate; overflow: hidden; }
+.latar-blur::before, .latar-blur::after { content: ""; position: absolute; z-index: -1; }
+.latar-blur::before { inset: -30px; background: var(--latar) center/cover; filter: blur(10px); }
+.latar-blur::after { inset: 0; background: rgba(255,255,255,.35); }
+
+
+/* =========================================================
+   4. HEADER: NAVBAR & HERO
+   ========================================================= */
+.navbar { position: fixed; inset: 0 0 auto; z-index: 100; color: #fff;
+  background: linear-gradient(rgba(20,16,12,.75), transparent); border-bottom: 1px solid rgba(255,255,255,.18);
+  transition: background-color .3s ease, color .3s ease, box-shadow .3s ease; }
+.terang { background: #fff; color: #000; border-bottom-color: #eee; }   /* halaman tanpa foto hero */
+.tergulung { background: #fff; color: #000; border-bottom-color: transparent; box-shadow: 0 2px 14px rgba(0,0,0,.08); }
+.isi-nav { display: flex; justify-content: space-between; align-items: center; align-content: flex-start; }
+.logo { display: flex; align-items: center; gap: 12px; min-height: var(--tinggi-nav); }
+.logo :where(svg, img) { width: 32px; height: 32px; }
+.logo svg { fill: none; stroke: var(--emas); stroke-width: 1.5; }
+.logo strong { display: block; font: 500 20px var(--serif); }
+.logo small { display: block; font-size: 10px; letter-spacing: 1px; opacity: .7; }
+
+nav { display: flex; align-items: center; gap: 27px; font-size: 14px; font-weight: 500; }
+nav a { padding-block: 6px; border-bottom: 2px solid transparent; }
+nav :where(a):hover, .aktif { color: var(--emas); }
+.aktif { border-bottom-color: var(--emas); }
+nav .tombol { padding: 12px 19px; border-radius: 6px; color: #000; }
+
+/* Tombol burger: ikon ☰ dan ✕ ditumpuk di sel grid yang sama */
+.tombol-menu { display: none; place-items: center; width: 44px; height: 44px; color: #000; font-size: 24px;
+  background: #fff; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; }
+.tombol-menu svg { grid-area: 1 / 1; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2;
+  stroke-linecap: round; transition: opacity var(--cepat), transform .3s ease; }
+.ikon-tutup, [aria-expanded="true"] .ikon-buka { opacity: 0; transform: rotate(90deg) scale(.6); }
+[aria-expanded="true"] .ikon-tutup { opacity: 1; transform: none; }
+
+/* Hero. Foto latarnya diisi di CSS halaman: .hero { --latar: url("../assets/images/..."); } */
+.hero { min-height: 445px; padding-top: var(--tinggi-nav); color: #fff;
+  background: linear-gradient(90deg, rgba(20,16,12,.82), rgba(20,16,12,.3)), var(--latar) var(--posisi-latar, center)/cover no-repeat; }
+.hero p { max-width: 580px; line-height: 1.6; }
+.judul-hero { padding-block: 112px 60px; }
+.jejak { font-size: 14px; margin-bottom: 8px; }
+.jejak a { color: var(--emas); }
+
+/* =========================================================
+   5. FOOTER
+   ========================================================= */
+.kaki { padding: 64px 0 32px; font-size: 14px; line-height: 18px; }
+.isi-kaki { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; }
+.kaki h2 { font-size: 26px; }
+.kaki h3 { color: var(--emas); font-size: 14px; margin-bottom: 6px; }
+.kaki a { display: block; width: fit-content; font-weight: 700; line-height: 24px; }
+.kaki a:hover { color: var(--emas); }
+.hak-cipta { text-align: center; margin-top: 60px; padding-inline: 24px; }
+
+/* =========================================================
+   6. UTILITAS — ditaruh terakhir supaya menang tanpa
+      menaikkan spesifisitas
+   ========================================================= */
+.wadah { width: min(1114px, 100% - 48px); margin-inline: auto; }
+.seksi { padding-block: clamp(64px, 9vw, 110px); }
+.awal { padding-top: calc(var(--tinggi-nav) + clamp(48px, 7vw, 96px)); }   /* bagian pertama tanpa hero */
+.krem { background: var(--krem); }
+.gelap, .kaki { background: var(--gelap); color: #fff; }
+.emas { color: var(--emas); }
+.tebal { font-weight: 700; }
+.kunci-gulir { overflow: hidden; }   /* halaman tidak ikut tergulir saat menu/popup terbuka */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* =========================================================
+   7. ANIMASI MUNCUL — aktif hanya jika JS berjalan.
+      :where() membuat spesifisitasnya setara satu class.
+   ========================================================= */
+:where(.js) .muncul { opacity: 0; transform: translateY(18px); transition: opacity var(--lambat), transform var(--lambat); }
+.terlihat { opacity: 1; transform: none; }
+.selesai { transition: transform var(--cepat), box-shadow var(--cepat); }   /* kembali ke transisi hover */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  :where(.js) .muncul { opacity: 1; transform: none; }
+}
+
+/* =========================================================
+   8. RESPONSIF
+   ========================================================= */
+@media (max-width: 1000px) {
+  :root { --tinggi-nav: 72px; }
+  .grid { --kolom: 2; }
+  .fitur { --kolom-fitur: 1fr; }
+  .balik > img { order: 0; }
+
+  /* Navbar selalu putih di layar kecil */
+  .navbar { background: #fff; color: #000; border-bottom-color: #eee; }
+  .isi-nav { flex-wrap: wrap; }
+  .tombol-menu { display: grid; }
+
+  /* Menu tertutup: tinggi 0 & transparan, dibuka dengan transisi */
+  nav { flex-direction: column; align-items: stretch; gap: 0; width: calc(100% + 48px); margin-inline: -24px;
+    padding: 0 24px; max-height: 0; overflow: hidden; opacity: 0; visibility: hidden; border-top: 1px solid transparent;
+    transition: max-height .4s cubic-bezier(.4,0,.2,1), padding .4s cubic-bezier(.4,0,.2,1),
+                opacity var(--cepat), border-color var(--cepat), visibility 0s linear .4s; }
+  .buka { max-height: calc(100vh - var(--tinggi-nav)); padding-block: 8px 20px; overflow-y: auto;
+    opacity: 1; visibility: visible; border-top-color: #eee; transition-delay: 0s; }
+
+  /* Item menu turun satu per satu; --i diisi oleh script.js */
+  nav a { display: flex; justify-content: space-between; align-items: center; padding-block: 16px; font-size: 18px;
+    border-bottom: 1px solid #eee; opacity: 0; transform: translateY(-8px); transition: opacity .2s, transform .2s, color .2s; }
+  .buka a { opacity: 1; transform: none; transition: opacity .35s, transform .35s, color .2s; transition-delay: calc(var(--i, 0) * 40ms); }
+  nav a::after { content: ""; width: 8px; height: 8px; border: solid #999; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
+  .aktif { border-bottom-color: #eee; }
+  nav .tombol { display: flex; justify-content: center; margin-top: 20px; padding: 16px; font-size: 14px; border-radius: 8px; }
+  nav .tombol::after { content: none; }
+}
+
+@media (max-width: 560px) {
+  .grid { --kolom: 1; }
+  .lebar-2 { grid-column: auto; }
+  .kolase { grid-template-columns: 1fr 1fr; grid-auto-rows: 170px; }
+  .kolase > :first-child { grid-area: 1 / 1 / 2 / -1; }
+  .kolase > :last-child { grid-area: 2 / 1 / span 2; }
+}

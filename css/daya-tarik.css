@@ -1,0 +1,11 @@
+/* DAYA-TARIK.CSS — khusus halaman daya tarik (dimuat setelah global.css) */
+
+/* Foto latar hero */
+.hero { --latar: url("../assets/images/1-lampion-dan-pilar-hd.jpg"); }
+
+/* Banner nominasi */
+.nominasi { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px;
+  border-left: 3px solid var(--emas); padding: clamp(32px, 5vw, 52px) clamp(24px, 5vw, 56px); margin-block: clamp(64px, 10vw, 120px); }
+.nominasi h2 { font-weight: 700; }
+.nominasi span { color: var(--emas); }
+.nominasi p { opacity: .85; }

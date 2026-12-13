@@ -1,0 +1,33 @@
+/* PANDUAN.CSS — khusus halaman panduan (dimuat setelah global.css) */
+
+/* Foto latar hero */
+.hero { --latar: url("../assets/images/banner-panduan.jpg"); min-height: 470px; }
+
+/* Paragraf pengantar */
+.pengantar { max-width: 720px; }
+
+/* Langkah persiapan: sel bergaris yang saling menempel.
+   Margin negatif membuat garis antar-sel tidak dobel, berapa pun jumlah kolomnya. */
+.langkah { display: grid; grid-template-columns: repeat(var(--kolom, 5), 1fr); margin-top: 48px; }
+.langkah > * { padding: 24px; margin: 0 -1px -1px 0; background: #fff; border: 1px solid #ddd; }
+.langkah .nomor { display: block; margin-bottom: 12px; font-size: 40px; line-height: 1; }
+.langkah h3 { margin-bottom: 10px; }
+.langkah p { font-size: 13px; line-height: 1.7; opacity: .8; }
+
+/* Etika: kolom kiri lebih lebar, isi rata atas */
+.etika { --kolom-fitur: 1.3fr 1fr; align-items: start; }
+.butir { margin-top: 36px; padding-top: 28px; border-top: 1px solid #000; }
+.butir h3 { margin-bottom: 10px; font: 500 28px/1.2 var(--serif); }
+.butir p { font-size: 15px; }
+
+/* Kotak ringkasan gelap */
+.ringkasan { padding: clamp(28px, 4vw, 40px); border-top: 4px solid var(--emas); box-shadow: 0 6px 20px rgba(0,0,0,.18); }
+.ringkasan li { align-items: baseline; font-size: 15px; line-height: 1.6; border-color: rgba(255,255,255,.15); }
+
+@media (max-width: 1000px) {
+  .langkah { --kolom: 2; }
+  .etika { --kolom-fitur: 1fr; }
+}
+@media (max-width: 560px) {
+  .langkah { --kolom: 1; }
+}

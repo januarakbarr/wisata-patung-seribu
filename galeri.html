@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galeri Foto | Patung Seribu</title>
+  <!-- Font & file CSS -->
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,700&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/galeri.css">
+  <!-- Pasang kelas js sedini mungkin agar animasi muncul tidak berkedip -->
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<!-- Header: navbar saja (halaman ini tanpa foto hero) -->
+<header>
+<div class="navbar terang">
+  <div class="wadah isi-nav">
+    <a href="index.html" class="logo">
+      <img src="assets/icons/logo-teratai.svg" alt="" aria-hidden="true">
+      <span><strong>Patung Seribu</strong><small>TANJUNGPINANG · KEPRI</small></span>
+    </a>
+    <!-- Tombol menu (muncul di layar kecil) -->
+    <button class="tombol-menu" aria-expanded="false" aria-controls="menu">
+      <svg class="ikon-buka" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="ikon-tutup" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      <span class="sr">Menu</span>
+    </button>
+    <nav id="menu">
+      <a href="index.html">Home</a>
+      <a href="#">Profil &amp; Sejarah</a>
+      <a href="daya-tarik.html">Daya Tarik</a>
+      <a href="galeri.html" class="aktif" aria-current="page">Galeri</a>
+      <a href="fasilitas.html">Fasilitas</a>
+      <a href="panduan.html">Panduan</a>
+      <a href="index.html#tiket" class="tombol">Tiket &amp; Lokasi →</a>
+    </nav>
+  </div>
+</div>
+</header>
+
+<main>
+  <section class="wadah seksi awal">
+    <!-- Judul & filter -->
+    <p class="jejak muncul"><a href="index.html">Home</a> / Galeri Foto</p>
+    <h1 class="muncul">Galeri Foto</h1>
+    <div class="kepala muncul">
+      <p>Sudut-sudut terbaik Patung Seribu. Pilih kategori, lalu klik foto untuk melihat lebih besar.</p>
+      <div class="tab" role="group" aria-label="Filter kategori foto">
+        <button type="button" data-kategori="semua" aria-pressed="true">Semua</button>
+        <button type="button" data-kategori="lohan" aria-pressed="false">Patung Lohan</button>
+        <button type="button" data-kategori="arsitektur" aria-pressed="false">Arsitektur</button>
+        <button type="button" data-kategori="panorama" aria-pressed="false">Panorama</button>
+        <button type="button" data-kategori="detail" aria-pressed="false">Detail</button>
+      </div>
+    </div>
+
+    <!-- Kumpulan foto -->
+    <div class="galeri">
+      <button type="button" class="foto tinggi muncul" data-kategori="lohan">
+        <img src="assets/images/galeri/barisan-patung-lohan.png" alt="Barisan patung Lohan">
+        <span class="keterangan"><small>Patung Lohan</small><strong>Barisan patung Lohan</strong></span>
+      </button>
+      <button type="button" class="foto tinggi muncul" data-kategori="arsitektur">
+        <img src="assets/images/galeri/gerbang-utama.png" alt="Gerbang utama">
+        <span class="keterangan"><small>Arsitektur</small><strong>Gerbang utama</strong></span>
+      </button>
+      <button type="button" class="foto muncul" data-kategori="detail">
+        <img src="assets/images/galeri/prasasti-batu.png" alt="Prasasti batu beraksara emas">
+        <span class="keterangan"><small>Detail</small><strong>Prasasti batu beraksara emas</strong></span>
+      </button>
+      <button type="button" class="foto muncul" data-kategori="arsitektur">
+        <img src="assets/images/galeri/pagoda-di-puncak.png" alt="Pagoda di puncak">
+        <span class="keterangan"><small>Arsitektur</small><strong>Pagoda di puncak</strong></span>
+      </button>
+      <button type="button" class="foto muncul" data-kategori="panorama">
+        <img src="assets/images/galeri/panorama-perbukitan.png" alt="Panorama perbukitan">
+        <span class="keterangan"><small>Panorama</small><strong>Panorama perbukitan</strong></span>
+      </button>
+      <button type="button" class="foto tinggi muncul" data-kategori="arsitektur">
+        <img src="assets/images/galeri/pilar-estetik.png" alt="Pilar yang estetik">
+        <span class="keterangan"><small>Arsitektur</small><strong>Pilar yang estetik</strong></span>
+      </button>
+      <button type="button" class="foto muncul" data-kategori="detail">
+        <img src="assets/images/galeri/nama-donatur.png" alt="Nama donatur di alas">
+        <span class="keterangan"><small>Detail</small><strong>Nama donatur di alas</strong></span>
+      </button>
+      <button type="button" class="foto muncul" data-kategori="arsitektur">
+        <img src="assets/images/galeri/patung-dewa-dewi.png" alt="Patung dewa-dewi">
+        <span class="keterangan"><small>Arsitektur</small><strong>Patung dewa-dewi</strong></span>
+      </button>
+      <button type="button" class="foto tinggi muncul" data-kategori="panorama">
+        <img src="assets/images/galeri/taman-vihara.png" alt="Taman vihara">
+        <span class="keterangan"><small>Panorama</small><strong>Taman vihara</strong></span>
+      </button>
+      <button type="button" class="foto muncul" data-kategori="panorama">
+        <img src="assets/images/galeri/senja-di-vihara.png" alt="Senja di vihara">
+        <span class="keterangan"><small>Panorama</small><strong>Senja di vihara</strong></span>
+      </button>
+      <button type="button" class="foto muncul" data-kategori="detail">
+        <img src="assets/images/galeri/tekstur-granit.png" alt="Tekstur granit">
+        <span class="keterangan"><small>Detail</small><strong>Tekstur granit</strong></span>
+      </button>
+      <button type="button" class="foto muncul" data-kategori="lohan">
+        <img src="assets/images/galeri/lorong-patung.png" alt="Lorong patung">
+        <span class="keterangan"><small>Patung Lohan</small><strong>Lorong patung</strong></span>
+      </button>
+    </div>
+  </section>
+</main>
+
+<!-- Popup foto besar -->
+<dialog class="lightbox" id="lightbox" aria-labelledby="judul-lightbox">
+  <div class="baris">
+    <div><p class="label"></p><h2 id="judul-lightbox"></h2></div>
+    <button type="button" class="tutup" aria-label="Tutup">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <img alt="">
+</dialog>
+
+<!-- Footer -->
+<footer class="kaki">
+  <div class="wadah isi-kaki">
+    <div>
+      <h2>Patung Seribu</h2>
+      <p>Web profil wisata Vihara Ksitigarbha<br>Bodhisattva, Tanjungpinang.</p>
+    </div>
+    <div>
+      <h3>JELAJAHI</h3>
+      <a href="#">Profile &amp; Sejarah</a>
+      <a href="daya-tarik.html">Daya Tarik</a>
+      <a href="galeri.html">Galeri</a>
+      <a href="fasilitas.html">Fasilitas</a>
+    </div>
+    <div>
+      <h3>KUNJUNGAN</h3>
+      <a href="panduan.html">Panduan &amp; Aturan</a>
+      <a href="#">Tiket &amp; Lokasi</a>
+    </div>
+    <div>
+      <p class="label">ALAMAT</p>
+      <p>Jl. Asia Afrika, Batu IX, Kec. Tanjungpinang Timur, Kota Tanjungpinang, Kepulauan Riau</p>
+    </div>
+  </div>
+  <p class="hak-cipta">© 2026 Explore Patung Seribu - Kelompok 7</p>
+</footer>
+<!-- JavaScript: menu (semua halaman) + galeri (khusus halaman ini) -->
+<script src="js/script.js"></script>
+<script src="js/galeri.js"></script>
+</body>
+</html>
