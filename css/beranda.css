@@ -3,53 +3,36 @@
 /* Foto latar hero & bagian fasilitas */
 .hero,
 .latar-blur {
-  --latar: url("../assets/images/pilar-dan-ksitigarbha.png");
+    --latar: url("../assets/images/pilar-dan-ksitigarbha.png");
 }
 
 /* Hero penuh dengan statistik di kanan */
 .hero-penuh {
-  display: flex;
-  flex-direction: column;
-  min-height: 760px;
+    display: flex;
+    flex-direction: column;
+    min-height: 760px;
 }
+
 .isi-hero {
-  flex: 1;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 40px;
-  padding-block: 80px 110px;
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 40px;
+    padding-block: 80px 110px;
 }
 
 /* Statistik singkat di hero */
 .angka {
-  display: grid;
-  gap: 14px;
-  padding-left: 20px;
-  border-left: 1px solid rgba(255, 255, 255, 0.4);
-  font-size: 13px;
-}
-.angka strong {
-  display: block;
-  font: 700 30px var(--serif);
+    display: grid;
+    gap: 14px;
+    padding-left: 20px;
+    border-left: 1px solid rgba(255, 255, 255, .4);
+    font-size: 13px;
 }
 
-/* Dua foto bertumpuk */
-.foto-tumpuk {
-  position: relative;
-  padding: 0 clamp(50px, 8vw, 90px) clamp(50px, 8vw, 90px) 0;
-}
-.foto-tumpuk > img {
-  width: 100%;
-  aspect-ratio: 4/3;
-  object-fit: cover;
-}
-.foto-tumpuk > img + img {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 40%;
-  aspect-ratio: 3/3;
-  border: 6px solid #fff;
+.angka strong {
+    display: block;
+    font: 700 30px var(--serif);
 }

@@ -1,56 +1,180 @@
 /* GALERI.CSS — khusus halaman galeri (dimuat setelah global.css) */
 
 /* Tombol filter kategori */
-.tab { display: flex; flex-wrap: wrap; border: 1px solid #ddd; }
-.tab button { padding: 12px 18px; font: 500 14px var(--sans); background: none; border: 0; cursor: pointer;
-  transition: background-color var(--cepat); }
-.tab button:hover { background: var(--krem); }
-.tab [aria-pressed="true"] { background: var(--emas); font-weight: 700; }
+.tab {
+    display: flex;
+    flex-wrap: wrap;
+    border: 1px solid #ddd;
+}
+
+.tab button {
+    padding: 12px 18px;
+    font: 500 14px var(--sans);
+    background: none;
+    border: 0;
+    cursor: pointer;
+    transition: background-color var(--cepat);
+}
+
+.tab button:hover {
+    background: var(--krem);
+}
+
+.tab [aria-pressed="true"] {
+    background: var(--emas);
+    font-weight: 700;
+}
 
 /* Grid foto: foto .tinggi mengambil 2 baris, dense mengisi celah saat difilter */
-.galeri { display: grid; grid-template-columns: repeat(var(--kolom, 4), 1fr); grid-auto-rows: 190px;
-  grid-auto-flow: dense; gap: 12px; }
-.tinggi { grid-row: span 2; }
+.galeri {
+    display: grid;
+    grid-template-columns: repeat(var(--kolom, 4), 1fr);
+    grid-auto-rows: 190px;
+    grid-auto-flow: dense;
+    gap: 12px;
+}
+
+.tinggi {
+    grid-row: span 2;
+}
 
 /* Satu foto = satu tombol, supaya bisa diklik dan dibuka dengan keyboard */
-.foto { position: relative; overflow: hidden; padding: 0; border: 0; color: #fff; text-align: left;
-  background: var(--gelap); cursor: zoom-in; }
-.foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
-.foto:hover img, .foto:focus-visible img { transform: scale(1.06); }
-.foto:focus-visible { outline: 3px solid var(--emas); outline-offset: 2px; }
-.foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 50%, rgba(0,0,0,.7)); }
-.keterangan { position: absolute; inset: auto 18px 16px; z-index: 1; }
-.keterangan small { display: block; color: var(--emas); font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
-.keterangan strong { font: 500 22px/1.2 var(--serif); }
+.foto {
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    color: #fff;
+    text-align: left;
+    background: var(--gelap);
+    cursor: zoom-in;
+}
 
-/* Popup foto besar (elemen <dialog>) */
-.lightbox { width: min(1000px, 100% - 48px); max-width: none; max-height: none; margin: auto;
-  padding: 0; border: 0; color: #fff; background: none; }
-.lightbox::backdrop { background: #16130f; }
-.lightbox .baris { align-items: flex-end; margin-bottom: 20px; }
-.lightbox .label { text-transform: uppercase; }
-.lightbox h2 { font-size: clamp(24px, 3vw, 32px); }
-.lightbox img { width: 100%; max-height: calc(100vh - 200px); object-fit: contain; background: #0d0b09; }
-.tutup { display: grid; place-items: center; width: 48px; height: 48px; color: #fff; background: none;
-  border: 1px solid var(--emas); cursor: pointer; transition: background-color var(--cepat), color var(--cepat); }
-.tutup:hover { background: var(--emas); color: #000; }
-.tutup svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s ease;
+}
 
-/* Animasi buka & tutup popup */
-.lightbox[open] { animation: lightbox-masuk .35s cubic-bezier(.2,.7,.2,1); }
-.lightbox[open]::backdrop { animation: pudar .35s ease; }
-.lightbox.menutup { animation: lightbox-keluar .25s ease forwards; }
-.lightbox.menutup::backdrop { animation: pudar .25s ease reverse forwards; }
-@keyframes lightbox-masuk { from { opacity: 0; transform: translateY(16px) scale(.97); } }
-@keyframes lightbox-keluar { to { opacity: 0; transform: translateY(16px) scale(.97); } }
-@keyframes pudar { from { opacity: 0; } }
+.foto:hover img,
+.foto:focus-visible img {
+    transform: scale(1.06);
+}
+
+.foto:focus-visible {
+    outline: 3px solid var(--emas);
+    outline-offset: 2px;
+}
+
+.foto::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 50%, rgba(0, 0, 0, .7));
+}
+
+.keterangan {
+    position: absolute;
+    inset: auto 18px 16px;
+    z-index: 1;
+}
+
+.keterangan small {
+    display: block;
+    color: var(--emas);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.keterangan strong {
+    font: 500 22px/1.2 var(--serif);
+}
+
+/* Popup foto besar: varian .popup (lihat global.css) */
+.lightbox {
+    width: min(1000px, 100% - 48px);
+    color: #fff;
+    background: none;
+    border: 0;
+    box-shadow: none;
+}
+
+.lightbox::backdrop {
+    background: #16130f;
+}
+
+.lightbox .baris {
+    align-items: flex-end;
+    margin-bottom: 20px;
+}
+
+.lightbox .label {
+    text-transform: uppercase;
+}
+
+.lightbox h2 {
+    font-size: clamp(24px, 3vw, 32px);
+}
+
+.lightbox img {
+    width: 100%;
+    max-height: calc(100vh - 200px);
+    object-fit: contain;
+    background: #0d0b09;
+}
+
+.tutup {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    color: #fff;
+    background: none;
+    border: 1px solid var(--emas);
+    cursor: pointer;
+    transition: background-color var(--cepat), color var(--cepat);
+}
+
+.tutup:hover {
+    background: var(--emas);
+    color: #000;
+}
+
+.tutup svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+}
+
 
 @media (max-width: 1000px) {
-  .galeri { --kolom: 2; grid-auto-rows: 170px; }
+    .galeri {
+        --kolom: 2;
+        grid-auto-rows: 170px;
+    }
 }
+
 @media (max-width: 560px) {
-  .galeri { grid-auto-rows: 140px; gap: 8px; }
-  .keterangan { inset: auto 12px 10px; }
-  .keterangan strong { font-size: 16px; }
-  .tab button { padding: 10px 14px; }
+    .galeri {
+        grid-auto-rows: 140px;
+        gap: 8px;
+    }
+
+    .keterangan {
+        inset: auto 12px 10px;
+    }
+
+    .keterangan strong {
+        font-size: 16px;
+    }
+
+    .tab button {
+        padding: 10px 14px;
+    }
 }

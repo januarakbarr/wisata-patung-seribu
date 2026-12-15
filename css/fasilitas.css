@@ -1,23 +1,31 @@
 /* FASILITAS.CSS — khusus halaman fasilitas (dimuat setelah global.css) */
 
 /* Foto latar hero; --posisi-latar menentukan bagian foto yang terlihat */
-.hero { --latar: url("../assets/images/banner-fasilitas.jpg"); --posisi-latar: center 40%; min-height: 470px; }
+.hero {
+    --latar: url("../assets/images/banner-fasilitas.jpg");
+    --posisi-latar: center 40%;
+    min-height: 470px;
+}
 
 /* Kartu gelap "Perlu bantuan?" */
-.bantuan > div { display: flex; flex-direction: column; justify-content: center; height: 100%; padding: 36px 28px; }
-.bantuan h2 { font-size: clamp(22px, 2.4vw, 28px); }
+.bantuan>div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    padding: 36px 28px;
+}
 
 /* Kartu dengan foto di samping */
-.kartu-samping { display: grid; grid-template-columns: minmax(0, 300px) 1fr; --tinggi-foto: 100%; }
-
-/* Isi kartu pendukung: catatan bergaris selalu di bawah */
-.pendukung .kartu > div { display: flex; flex-direction: column; height: 100%; }
-.pendukung .kartu > div > p { padding-bottom: 24px; }
-.catatan { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-top: auto; padding-top: 14px;
-  border-top: 1px solid var(--garis); font-size: 12px; }
-.catatan span { opacity: .7; }
-.catatan strong { font: 700 34px var(--serif); color: var(--emas); }
+.kartu-samping {
+    display: grid;
+    grid-template-columns: minmax(0, 300px) 1fr;
+    --tinggi-foto: 100%;
+}
 
 @media (max-width: 560px) {
-  .kartu-samping { grid-template-columns: 1fr; --tinggi-foto: 200px; }
+    .kartu-samping {
+        grid-template-columns: 1fr;
+        --tinggi-foto: 200px;
+    }
 }
