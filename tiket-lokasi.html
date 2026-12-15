@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tiket &amp; Lokasi | Patung Seribu</title>
+    <!-- Font & file CSS -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,700&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/tiket-lokasi.css" />
+    <!-- Pasang kelas js sedini mungkin agar animasi muncul tidak berkedip -->
+    <script>
+        document.documentElement.classList.add("js");
+    </script>
+</head>
+
+<body>
+    <!-- ============ HEADER: NAVBAR + HERO ============ -->
+    <header class="hero">
+        <div class="navbar">
+            <div class="wadah isi-nav">
+                <a href="index.html" class="logo">
+                    <img src="assets/icons/logo-teratai.svg" alt aria-hidden="true" />
+                    <span><strong>Patung Seribu</strong><small>TANJUNGPINANG
+                            ·
+                            KEPRI</small></span>
+                </a>
+                <!-- Tombol menu (muncul di layar kecil) -->
+                <button class="tombol-menu" aria-expanded="false" aria-controls="menu">
+                    <svg class="ikon-buka" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 7h16M4 12h16M4 17h16" />
+                    </svg>
+                    <svg class="ikon-tutup" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M6 6l12 12M18 6L6 18" />
+                    </svg>
+                    <span class="sr">Menu</span>
+                </button>
+                <nav id="menu">
+                    <a href="index.html">Home</a>
+                    <a href="profil.html">Profil &amp; Sejarah</a>
+                    <a href="daya-tarik.html">Daya Tarik</a>
+                    <a href="galeri.html">Galeri</a>
+                    <a href="fasilitas.html">Fasilitas</a>
+                    <a href="panduan.html">Panduan</a>
+                    <a href="tiket-lokasi.html" class="tombol aktif" aria-current="page">Tiket &amp; Lokasi →</a>
+                </nav>
+            </div>
+        </div>
+        <div class="wadah judul-hero">
+            <p class="jejak"><a href="index.html">Home</a> / Tiket &amp;
+                Lokasi</p>
+            <h1>Tiket &amp; Lokasi</h1>
+            <p>
+                Bayar tiket masuk sesuai kategori wisatawan, langsung di
+                loket lokasi
+                — tanpa reservasi online.
+            </p>
+        </div>
+    </header>
+
+    <main>
+        <!-- ============ HARGA TIKET ============ -->
+        <section class="section wadah" id="harga">
+            <div class="kepala muncul">
+                <div>
+                    <p class="label">HARGA TIKET</p>
+                    <h2>Tiket masuk</h2>
+                </div>
+                <p>
+                    Harga berdasarkan informasi yang tersedia. Pastikan
+                    harga terbaru
+                    kepada petugas loket.
+                </p>
+            </div>
+            <div class="grid grid-3">
+                <article class="kartu kartu-tiket latar-emas muncul">
+                    <div>
+                        <p class="label">WISATAWAN DOMESTIK</p>
+                        <strong class="harga-besar">Rp5.000</strong>
+                        <p>/ orang</p>
+                        <div class="catatan">
+                            <span>Dibayar tunai di loket lokasi</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="kartu kartu-tiket muncul">
+                    <div>
+                        <p class="label">WISATAWAN MANCANEGARA</p>
+                        <strong class="harga-besar">Rp30.000</strong>
+                        <p>/ orang</p>
+                        <div class="catatan">
+                            <span>Dibayar tunai di loket lokasi</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="kartu kartu-tiket gelap muncul">
+                    <div>
+                        <p class="label">JAM OPERASIONAL</p>
+                        <strong class="harga-besar">07.00 – 17.00</strong>
+                        <p>Selasa – Minggu (WIB)</p>
+                        <div class="catatan">
+                            <span>Senin tutup untuk kunjungan wisata</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ============ CARA MEMBELI TIKET ============ -->
+        <section class="section krem" id="cara">
+            <div class="wadah">
+                <div class="muncul">
+                    <p class="label">PEMBELIAN DI LOKASI</p>
+                    <h2>Cara membeli tiket</h2>
+                </div>
+                <div class="langkah">
+                    <article class="muncul">
+                        <span class="nomor">01</span>
+                        <h3>Datang ke loket</h3>
+                        <p>
+                            Tiket dibeli langsung di tempat atau loket yang
+                            tersedia di
+                            lokasi.
+                        </p>
+                    </article>
+                    <article class="muncul">
+                        <span class="nomor">02</span>
+                        <h3>Sebutkan kategori</h3>
+                        <p>Informasikan jumlah wisatawan domestik dan
+                            mancanegara.</p>
+                    </article>
+                    <article class="muncul">
+                        <span class="nomor">03</span>
+                        <h3>Bayar tunai</h3>
+                        <p>Siapkan uang tunai untuk mempermudah
+                            pembayaran.</p>
+                    </article>
+                    <article class="muncul">
+                        <span class="nomor">04</span>
+                        <h3>Masuk kawasan</h3>
+                        <p>
+                            Setelah membayar, nikmati keindahan dan keunikan
+                            Patung Seribu.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ LOKASI ============ -->
+        <section class="section" id="lokasi">
+            <div class="wadah fitur rata lokasi">
+                <div class="muncul">
+                    <p class="label">LOKASI</p>
+                    <h2>Di perbukitan<br />Tanjungpinang Timur</h2>
+                    <dl class="tabel-info">
+                        <div>
+                            <dt>Nama</dt>
+                            <dd>Vihara Ksitigarbha Bodhisattva (Patung
+                                Seribu)</dd>
+                        </div>
+                        <div>
+                            <dt>Alamat</dt>
+                            <dd>
+                                Jl. Asia Afrika KM 14, Kel. Batu IX, Kec.
+                                Tanjungpinang Timur,
+                                Kota Tanjungpinang, Kepulauan Riau
+                            </dd>
+                        </div>
+                        <div>
+                            <dt>Plus Code</dt>
+                            <dd>
+                                <button type="button" class="salin" id="plus-code" title="Klik untuk menyalin">
+                                    WG3R+R2P
+                                </button>
+                            </dd>
+                        </div>
+                        <div>
+                            <dt>Akses</dt>
+                            <dd>
+                                Kendaraan pribadi maupun transportasi umum;
+                                parkir dekat pintu
+                                masuk lalu ±5 menit jalan kaki
+                            </dd>
+                        </div>
+                    </dl>
+                    <div class="aksi">
+                        <a class="tombol"
+                            href="https://www.google.com/maps/search/?api=1&amp;query=0.9044827,104.5400738"
+                            target="_blank" rel="noopener">Buka di Google Maps</a>
+                        <!-- Tanpa origin, Google Maps memakai lokasi perangkat sebagai titik awal.
+               Di laptop, script mengganti titik awal ke Fakultas Teknik UMRAH. -->
+                        <a class="tombol garis" id="petunjuk-arah"
+                            href="https://www.google.com/maps/dir/?api=1&amp;destination=0.9044827,104.5400738"
+                            target="_blank" rel="noopener">Petunjuk Arah</a>
+                    </div>
+                    <p class="keterangan">
+                        Rute dari lokasimu paling akurat dibuka di HP. Di
+                        laptop, rute
+                        dimulai dari Fakultas Teknik UMRAH — titik awal bisa
+                        diubah di
+                        Google Maps.
+                    </p>
+                </div>
+                <iframe class="peta muncul" title="Peta lokasi Patung Seribu"
+                    src="https://maps.google.com/maps?q=0.9044827,104.5400738&amp;z=16&amp;output=embed"
+                    loading="lazy"></iframe>
+            </div>
+        </section>
+
+        <!-- ============ CATATAN UNTUK PENGUNJUNG ============ -->
+        <section class="section krem" id="catatan">
+            <div class="wadah fitur pesan rata-atas">
+                <div class="muncul">
+                    <p class="label">CATATAN</p>
+                    <h2>Untuk<br />pengunjung</h2>
+                </div>
+                <ol class="grid garis-atas">
+                    <li class="muncul">
+                        <span class="nomor">01.</span>Bawa uang tunai untuk
+                        tiket masuk.
+                    </li>
+                    <li class="muncul">
+                        <span class="nomor">02.</span>Pastikan harga terbaru
+                        melalui
+                        petugas loket.
+                    </li>
+                    <li class="muncul">
+                        <span class="nomor">03.</span>Periksa jam
+                        operasional sebelum
+                        berangkat.
+                    </li>
+                    <li class="muncul">
+                        <span class="nomor">04.</span>Gunakan Google Maps
+                        agar perjalanan
+                        lebih mudah.
+                    </li>
+                </ol>
+            </div>
+        </section>
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+        <div class="wadah isi-footer">
+            <div>
+                <h2>Patung Seribu</h2>
+                <p>
+                    Web profil wisata Vihara Ksitigarbha<br />Bodhisattva,
+                    Tanjungpinang.
+                </p>
+            </div>
+            <div>
+                <h3>JELAJAHI</h3>
+                <a href="profil.html">Profile &amp; Sejarah</a>
+                <a href="daya-tarik.html">Daya Tarik</a>
+                <a href="galeri.html">Galeri</a>
+                <a href="fasilitas.html">Fasilitas</a>
+            </div>
+            <div>
+                <h3>KUNJUNGAN</h3>
+                <a href="panduan.html">Panduan &amp; Aturan</a>
+                <a href="tiket-lokasi.html">Tiket &amp; Lokasi</a>
+            </div>
+            <div>
+                <p class="label">ALAMAT</p>
+                <p>
+                    Jl. Asia Afrika, Batu IX, Kec. Tanjungpinang Timur, Kota
+                    Tanjungpinang, Kepulauan Riau
+                </p>
+            </div>
+        </div>
+        <p class="hak-cipta">© 2026 Explore Patung Seribu - Kelompok 7</p>
+    </footer>
+    <!-- ============ JAVASCRIPT ============ -->
+    <script src="js/script.js"></script>
+    <script src="js/tiket-lokasi.js"></script>
+</body>
+
+</html>

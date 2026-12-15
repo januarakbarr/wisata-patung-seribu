@@ -1,0 +1,65 @@
+/* PROFIL.CSS — khusus halaman profil & sejarah (dimuat setelah global.css) */
+
+/* Foto latar hero */
+.hero {
+    --latar: url("../assets/images/banner-profil.jpg");
+    --posisi-latar: center 30%;
+    min-height: 470px;
+}
+
+/* Teks panjang: paragraf pembuka tebal, jarak antar-paragraf */
+.lead {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.55;
+}
+
+.prosa>p+p {
+    margin-top: 18px;
+}
+
+/* Pita statistik gelap */
+.pita {
+    padding-block: 56px;
+}
+
+.stat {
+    padding-left: 24px;
+    border-left: 1px solid var(--emas);
+}
+
+.stat strong {
+    display: block;
+    font: 600 44px/1 var(--serif);
+}
+
+.stat span {
+    display: block;
+    margin-top: 10px;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.stat:last-child strong {
+    color: var(--emas);
+}
+
+/* Linimasa sejarah (memakai .daftar) */
+.linimasa li {
+    border-color: var(--gelap);
+}
+
+.linimasa .nomor {
+    flex: 0 0 86px;
+    font-size: 28px;
+    line-height: 1.2;
+}
+
+.linimasa h3 {
+    font-size: 18px;
+}
+
+.linimasa p {
+    font-size: 14px;
+    line-height: 1.6;
+}
