@@ -60,6 +60,14 @@ iframe {
     border: 0;
 }
 
+input,
+select,
+textarea,
+button {
+    font: inherit;
+    color: inherit;
+}
+
 [hidden] {
     display: none !important;
 }
@@ -448,6 +456,132 @@ h2+* {
 .tabel-info dd {
     font-size: 16px;
     font-weight: 500;
+}
+
+/* Panel: kotak putih bergaris emas di atas (wadah form, kalkulator, dll.) */
+.panel {
+    padding: clamp(24px, 4vw, 36px);
+    background: #fff;
+    border: 1px solid var(--garis);
+    border-top: 3px solid var(--emas);
+}
+
+.judul-panel {
+    margin-bottom: 20px;
+    font: 500 clamp(22px, 2.4vw, 28px)/1.2 var(--serif);
+}
+
+/* Isian form: label di atas, kontrol di bawah */
+.isian {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+}
+
+.isian label {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.isian small {
+    font-weight: 500;
+    opacity: .6;
+}
+
+.input {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 14px;
+    background: #fff;
+    border: 1px solid #cfc8b8;
+    border-radius: 0;
+    transition: border-color var(--cepat), box-shadow var(--cepat);
+}
+
+.input:focus {
+    outline: none;
+    border-color: var(--emas);
+    box-shadow: 0 0 0 3px rgba(212, 160, 0, .2);
+}
+
+.input[aria-invalid="true"] {
+    border-color: #b42318;
+}
+
+.pesan-error {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #b42318;
+}
+
+/* Tombol pilihan cepat berbentuk kapsul */
+.daftar-pilihan {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pilihan {
+    padding: 7px 14px;
+    font-size: 13px;
+    background: #fff;
+    border: 1px solid #cfc8b8;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: border-color var(--cepat), background-color var(--cepat);
+}
+
+.pilihan:hover,
+.pilihan[aria-pressed="true"] {
+    background: var(--krem);
+    border-color: var(--emas);
+}
+
+/* Input angka dengan tombol − / + */
+.stepper {
+    display: flex;
+}
+
+.stepper .input {
+    width: 72px;
+    text-align: center;
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+.stepper .input::-webkit-inner-spin-button,
+.stepper .input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.stepper button {
+    width: 46px;
+    font-size: 20px;
+    background: var(--krem);
+    border: 1px solid #cfc8b8;
+    cursor: pointer;
+    transition: background-color var(--cepat);
+}
+
+.stepper button:hover {
+    background: var(--emas);
+}
+
+.stepper button:first-child {
+    border-right: 0;
+}
+
+.stepper button:last-child {
+    border-left: 0;
+}
+
+/* Keterangan kecil di bawah komponen */
+.keterangan {
+    margin-top: 14px;
+    font-size: 12px;
+    line-height: 1.6;
+    opacity: .7;
 }
 
 /* Peta */

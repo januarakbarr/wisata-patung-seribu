@@ -107,6 +107,44 @@
                     </div>
                 </article>
             </div>
+
+            <!-- ============ KALKULATOR TIKET ============ -->
+            <form class="panel kalkulator muncul" id="kalkulator" novalidate>
+                <div class="isi-kalkulator">
+                    <div>
+                        <p class="label">KALKULATOR TIKET</p>
+                        <h3 class="judul-panel">Hitung biaya rombonganmu</h3>
+                        <div class="baris-isian">
+                            <div class="isian">
+                                <label for="jumlah-domestik">Wisatawan domestik <small>· Rp5.000/orang</small></label>
+                                <div class="stepper">
+                                    <button type="button" data-ubah="-1" aria-label="Kurangi wisatawan domestik">−</button>
+                                    <input class="input" id="jumlah-domestik" type="number" inputmode="numeric" min="0"
+                                        max="200" step="1" value="1" data-harga="5000" data-nama="domestik"
+                                        aria-describedby="error-kalkulator" />
+                                    <button type="button" data-ubah="1" aria-label="Tambah wisatawan domestik">+</button>
+                                </div>
+                            </div>
+                            <div class="isian">
+                                <label for="jumlah-mancanegara">Wisatawan mancanegara <small>· Rp30.000/orang</small></label>
+                                <div class="stepper">
+                                    <button type="button" data-ubah="-1" aria-label="Kurangi wisatawan mancanegara">−</button>
+                                    <input class="input" id="jumlah-mancanegara" type="number" inputmode="numeric" min="0"
+                                        max="200" step="1" value="0" data-harga="30000" data-nama="mancanegara"
+                                        aria-describedby="error-kalkulator" />
+                                    <button type="button" data-ubah="1" aria-label="Tambah wisatawan mancanegara">+</button>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="pesan-error" id="error-kalkulator" role="alert" hidden></p>
+                    </div>
+                    <div class="hasil" aria-live="polite">
+                        <p class="label">TOTAL BIAYA</p>
+                        <output class="total" id="total-tiket" for="jumlah-domestik jumlah-mancanegara">Rp5.000</output>
+                        <p id="rincian-tiket">1 domestik × Rp5.000</p>
+                    </div>
+                </div>
+            </form>
         </section>
 
         <!-- ============ CARA MEMBELI TIKET ============ -->
@@ -191,24 +229,50 @@
                         <a class="tombol"
                             href="https://www.google.com/maps/search/?api=1&amp;query=0.9044827,104.5400738"
                             target="_blank" rel="noopener">Buka di Google Maps</a>
-                        <!-- Tanpa origin, Google Maps memakai lokasi perangkat sebagai titik awal.
-               Di laptop, script mengganti titik awal ke Fakultas Teknik UMRAH. -->
-                        <a class="tombol garis" id="petunjuk-arah"
-                            href="https://www.google.com/maps/dir/?api=1&amp;destination=0.9044827,104.5400738"
-                            target="_blank" rel="noopener">Petunjuk Arah</a>
                     </div>
-                    <p class="keterangan">
-                        Rute dari lokasimu paling akurat dibuka di HP. Di
-                        laptop, rute
-                        dimulai dari Fakultas Teknik UMRAH — titik awal bisa
-                        diubah di
-                        Google Maps.
-                    </p>
                 </div>
                 <iframe class="peta muncul" title="Peta lokasi Patung Seribu"
                     src="https://maps.google.com/maps?q=0.9044827,104.5400738&amp;z=16&amp;output=embed"
                     loading="lazy"></iframe>
             </div>
+
+            <!-- ============ RENCANAKAN RUTE ============ -->
+            <!-- Tanpa JavaScript, form ini tetap jalan: browser mengirim isian ke Google Maps (method GET) -->
+            <form class="wadah panel rute muncul" id="form-rute" action="https://www.google.com/maps/dir/" method="get"
+                target="_blank" novalidate>
+                <p class="label">RENCANAKAN RUTE</p>
+                <h3 class="judul-panel">Berangkat dari mana?</h3>
+                <div class="isi-rute">
+                    <div class="isian">
+                        <label for="asal">Titik awal</label>
+                        <input class="input" id="asal" name="origin" type="text" autocomplete="off"
+                            placeholder="Contoh: Pelabuhan Sri Bintan Pura" aria-describedby="error-rute keterangan-rute" />
+                    </div>
+                    <div class="isian">
+                        <label for="kendaraan">Kendaraan</label>
+                        <select class="input" id="kendaraan" name="travelmode">
+                            <option value="driving">Mobil</option>
+                            <option value="two-wheeler">Motor</option>
+                            <option value="walking">Jalan kaki</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="tombol">Buka rute di Google Maps →</button>
+                </div>
+                <div class="daftar-pilihan" role="group" aria-label="Pilihan cepat titik awal">
+                    <button type="button" class="pilihan" data-asal="Bandara Raja Haji Fisabilillah, Tanjungpinang"
+                        aria-pressed="false">Bandara RHF</button>
+                    <button type="button" class="pilihan" data-asal="Pelabuhan Sri Bintan Pura, Tanjungpinang"
+                        aria-pressed="false">Pelabuhan Sri Bintan Pura</button>
+                    <button type="button" class="pilihan" data-asal="Pusat Kota Tanjungpinang"
+                        aria-pressed="false">Pusat kota</button>
+                    <button type="button" class="pilihan"
+                        data-asal="Fakultas Teknik dan Teknologi Kemaritiman UMRAH, Tanjungpinang"
+                        aria-pressed="false">Fakultas Teknik UMRAH</button>
+                </div>
+                <p class="pesan-error" id="error-rute" role="alert" hidden></p>
+                <input type="hidden" name="api" value="1" />
+                <input type="hidden" name="destination" value="0.9044827,104.5400738" />
+            </form>
         </section>
 
         <!-- ============ CATATAN UNTUK PENGUNJUNG ============ -->
