@@ -2,7 +2,7 @@
 
 /* Foto latar hero; --posisi-latar menentukan bagian foto yang terlihat */
 .hero {
-    --latar: url("../assets/images/banner-fasilitas.jpg");
+    --latar: url("../assets/images/banner-fasilitas.webp");
     --posisi-latar: center 40%;
     min-height: 470px;
 }

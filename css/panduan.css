@@ -2,7 +2,7 @@
 
 /* Foto latar hero */
 .hero {
-    --latar: url("../assets/images/banner-panduan.jpg");
+    --latar: url("../assets/images/banner-panduan.webp");
     min-height: 470px;
 }
 

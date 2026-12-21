@@ -2,7 +2,7 @@
 
 /* Foto latar hero */
 .hero {
-    --latar: url("../assets/images/banner-profil.jpg");
+    --latar: url("../assets/images/banner-profil.webp");
     --posisi-latar: center 30%;
     min-height: 470px;
 }

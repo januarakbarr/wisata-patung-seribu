@@ -2,7 +2,7 @@
 
 /* Foto latar hero */
 .hero {
-    --latar: url("../assets/images/banner-tiket.jpg");
+    --latar: url("../assets/images/banner-tiket.webp");
     --posisi-latar: center 70%;
     min-height: 470px;
 }

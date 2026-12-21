@@ -3,7 +3,7 @@
 /* Foto latar hero & bagian fasilitas */
 .hero,
 .latar-blur {
-    --latar: url("../assets/images/pilar-dan-ksitigarbha.png");
+    --latar: url("../assets/images/pilar-dan-ksitigarbha.webp");
 }
 
 /* Hero penuh dengan statistik di kanan */
