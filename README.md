@@ -15,7 +15,6 @@ Proyek ini dibuat untuk memenuhi tugas mata kuliah **Perancangan Web**, Program 
 - [Teknologi](#teknologi)
 - [Struktur Folder](#struktur-folder)
 - [Cara Menjalankan](#cara-menjalankan)
-- [Konvensi Kode](#konvensi-kode)
 - [Tim Pengembang](#tim-pengembang)
 
 ---
